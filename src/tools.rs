@@ -935,6 +935,7 @@ pub async fn remove_channel_tools(
     remove_optional_tool(handle, InstallSkillTool::NAME).await;
     remove_optional_tool(handle, RestartTool::NAME).await;
     remove_optional_tool(handle, ChronicleTool::NAME).await;
+    remove_optional_tool(handle, SetHomeChannelTool::NAME).await;
     Ok(())
 }
 
@@ -949,6 +950,9 @@ pub async fn remove_direct_mode_tools(
     // Memory tools
     remove_optional_tool(handle, MemoryRecallTool::NAME).await;
     remove_optional_tool(handle, MemorySaveTool::NAME).await;
+
+    // Self-documentation lookup, registered only in direct mode
+    remove_optional_tool(handle, SpacebotDocsTool::NAME).await;
 
     // Shell + file tools
     remove_optional_tool(handle, ShellTool::NAME).await;
